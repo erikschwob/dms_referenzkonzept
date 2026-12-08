@@ -1,0 +1,7 @@
+backup_id,typ,ziel,erstellt_am,groesse_gb,pruefsumme_ok,letzter_restore_test
+B-2026-06-30-FULL,vollsicherung,nas-standort-a,2026-06-30T02:15:00,412.7,ja,2026-06-01
+B-2026-06-29-INC,inkrementell,nas-standort-a,2026-06-29T02:10:00,8.4,ja,
+B-2026-06-28-INC,inkrementell,nas-standort-a,2026-06-28T02:11:00,7.9,ja,
+B-2026-06-23-FULL,vollsicherung,nas-standort-a,2026-06-23T02:15:00,410.2,ja,2026-06-01
+B-2026-06-16-FULL,vollsicherung,offsite-standort-b,2026-06-16T03:00:00,409.8,ja,2026-05-01
+B-2026-05-30-OFFLINE,vollsicherung,offline-band,2026-05-30T22:00:00,408.1,nein,2026-04-15

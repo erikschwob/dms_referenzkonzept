@@ -1,0 +1,46 @@
+dokument_id,dateiname,dokumenttyp,einrichtung,korrespondent,kostenstelle,erstellt_am,aufbewahrung_jahre,status,vertraulichkeit
+D-00001,2014-03-12_rechnung_bueromaterial_v1.pdf,rechnung,ABT2,Krause Bueroservice GmbH,K-4711,2014-03-12,10,archiviert,intern
+D-00002,2015-06-30_rechnung_serverwartung_v1.pdf,rechnung,URZ,TechnoService AG,K-4712,2015-06-30,10,archiviert,intern
+D-00003,2019-01-15_rechnung_reagenzien_v1.pdf,rechnung,FNW,ChemLab GmbH,K-3001,2019-01-15,10,abgelegt,intern
+D-00004,2023-11-02_rechnung_drucksachen_v1.pdf,rechnung,UB,PrintPartner GmbH,K-2201,2023-11-02,10,abgelegt,intern
+D-00005,2026-05-18_rechnung_lizenzen_v1.pdf,rechnung,URZ,SoftLizenz GmbH,K-4712,2026-05-18,10,eingegangen,intern
+D-00006,2012-09-01_vertrag_wartung_klima_v2.pdf,vertrag,ABT4,KlimaTech GmbH,K-4720,2012-09-01,10,archiviert,vertraulich
+D-00007,2018-04-20_vertrag_lizenz_bibliothekssystem_v1.pdf,vertrag,UB,LibSys GmbH,K-2201,2018-04-20,10,abgelegt,vertraulich
+D-00008,2024-02-10_vertrag_reinigung_v1.pdf,vertrag,ABT4,SauberService GmbH,K-4720,2024-02-10,10,abgelegt,vertraulich
+D-00009,2016-08-15_bestellung_labormaterial_v1.pdf,bestellung,FNW,ChemLab GmbH,K-3001,2016-08-15,6,archiviert,intern
+D-00010,2021-03-03_bestellung_hardware_v1.pdf,bestellung,URZ,HardwarePlus GmbH,K-4712,2021-03-03,6,abgelegt,intern
+D-00011,2025-09-12_bestellung_moebel_v1.pdf,bestellung,ABT4,MoebelWerk GmbH,K-4720,2025-09-12,6,abgelegt,intern
+D-00012,2013-07-19_pruefungsakte_bsc_mathematik_v1.pdf,pruefungsakte,FNW,Studierendensekretariat,K-1001,2013-07-19,50,archiviert,vertraulich
+D-00013,2020-02-28_pruefungsakte_msc_informatik_v1.pdf,pruefungsakte,FNW,Studierendensekretariat,K-1001,2020-02-28,50,abgelegt,vertraulich
+D-00014,2024-07-30_pruefungsakte_bsc_jura_v1.pdf,pruefungsakte,FRW,Studierendensekretariat,K-1001,2024-07-30,50,abgelegt,vertraulich
+D-00015,2011-10-01_immatrikulationsunterlage_ws1112_v1.pdf,immatrikulationsunterlage,ABT1,Studierendensekretariat,K-1001,2011-10-01,5,zur_archivierung,vertraulich
+D-00016,2019-10-01_immatrikulationsunterlage_ws1920_v1.pdf,immatrikulationsunterlage,ABT1,Studierendensekretariat,K-1001,2019-10-01,5,abgelegt,vertraulich
+D-00017,2025-10-01_immatrikulationsunterlage_ws2526_v1.pdf,immatrikulationsunterlage,ABT1,Studierendensekretariat,K-1001,2025-10-01,5,abgelegt,vertraulich
+D-00018,2010-05-14_berufungsakte_professur_algebra_v1.pdf,berufungsakte,FNW,Berufungskommission,K-1002,2010-05-14,30,archiviert,vertraulich
+D-00019,2017-11-22_berufungsakte_professur_zivilrecht_v1.pdf,berufungsakte,FRW,Berufungskommission,K-1002,2017-11-22,30,abgelegt,vertraulich
+D-00020,2023-06-08_berufungsakte_professur_soziologie_v1.pdf,berufungsakte,FGS,Berufungskommission,K-1002,2023-06-08,30,abgelegt,vertraulich
+D-00021,2012-01-25_sitzungsprotokoll_senat_v1.pdf,sitzungsprotokoll,REKT,Senat,K-1000,2012-01-25,99,archiviert,intern
+D-00022,2019-05-14_sitzungsprotokoll_fakultaetsrat_fnw_v1.pdf,sitzungsprotokoll,FNW,Fakultaetsrat,K-3000,2019-05-14,99,abgelegt,intern
+D-00023,2026-04-21_sitzungsprotokoll_senat_v1.pdf,sitzungsprotokoll,REKT,Senat,K-1000,2026-04-21,99,abgelegt,intern
+D-00024,2016-02-11_dienstreiseantrag_tagung_berlin_v1.pdf,dienstreiseantrag,FGS,Reisekostenstelle,K-1005,2016-02-11,6,archiviert,intern
+D-00025,2022-09-05_dienstreiseantrag_konferenz_wien_v1.pdf,dienstreiseantrag,FNW,Reisekostenstelle,K-1005,2022-09-05,6,abgelegt,intern
+D-00026,2025-11-30_dienstreiseantrag_workshop_leipzig_v1.pdf,dienstreiseantrag,FRW,Reisekostenstelle,K-1005,2025-11-30,6,geprueft,intern
+D-00027,2013-03-18_personaldokument_arbeitsvertrag_v1.pdf,personaldokument,ABT3,Personalabteilung,K-1003,2013-03-18,30,abgelegt,vertraulich
+D-00028,2020-08-01_personaldokument_fortbildung_v1.pdf,personaldokument,ABT3,Personalabteilung,K-1003,2020-08-01,30,abgelegt,vertraulich
+D-00029,2015-12-01_drittmittelbescheid_dfg_projekt_v1.pdf,drittmittelbescheid,FNW,DFG,K-3050,2015-12-01,10,archiviert,intern
+D-00030,2021-07-14_drittmittelbescheid_bmbf_projekt_v1.pdf,drittmittelbescheid,FGS,BMBF,K-3051,2021-07-14,10,abgelegt,intern
+D-00031,2024-10-09_drittmittelbescheid_eu_projekt_v1.pdf,drittmittelbescheid,FRW,EU-Kommission,K-3052,2024-10-09,10,abgelegt,intern
+D-00032,2014-06-05_rechnung_tagungscatering_v1.pdf,rechnung,FGS,CateringMuster GmbH,K-3005,2014-06-05,10,archiviert,intern
+D-00033,2018-09-27_rechnung_buchbestellung_v1.pdf,rechnung,UB,BuchGrosshandel GmbH,K-2201,2018-09-27,10,abgelegt,intern
+D-00034,2022-12-15_vertrag_softwarelizenz_dms_v1.pdf,vertrag,URZ,Paperless Services GmbH,K-4712,2022-12-15,10,abgelegt,vertraulich
+D-00035,2011-04-08_bestellung_laborgeraet_v1.pdf,bestellung,FNW,LaborTechnik GmbH,K-3001,2011-04-08,6,zur_archivierung,intern
+D-00036,2023-01-20_dienstreiseantrag_messe_hannover_v1.pdf,dienstreiseantrag,URZ,Reisekostenstelle,K-1005,2023-01-20,6,abgelegt,intern
+D-00037,2017-05-30_sitzungsprotokoll_fakultaetsrat_frw_v1.pdf,sitzungsprotokoll,FRW,Fakultaetsrat,K-4000,2017-05-30,99,abgelegt,intern
+D-00038,2019-09-16_pruefungsakte_msc_mathematik_v1.pdf,pruefungsakte,FNW,Studierendensekretariat,K-1001,2019-09-16,50,abgelegt,vertraulich
+D-00039,2026-06-10_rechnung_wartung_lueftung_v1.pdf,rechnung,ABT4,KlimaTech GmbH,K-4720,2026-06-10,10,eingegangen,intern
+D-00040,2015-02-02_personaldokument_arbeitsvertrag_v1.pdf,personaldokument,FGS,Personalabteilung,K-1003,2015-02-02,30,abgelegt,vertraulich
+D-00041,2013-11-11_bestellung_bibliothekstechnik_v1.pdf,bestellung,UB,LibSys GmbH,K-2201,2013-11-11,6,zur_archivierung,intern
+D-00042,2024-03-22_drittmittelbescheid_dfg_projekt_v1.pdf,drittmittelbescheid,FNW,DFG,K-3050,2024-03-22,10,abgelegt,intern
+D-00043,2020-10-01_immatrikulationsunterlage_ws2021_v1.pdf,immatrikulationsunterlage,ABT1,Studierendensekretariat,K-1001,2020-10-01,5,abgelegt,vertraulich
+D-00044,2016-12-19_vertrag_wartung_aufzug_v1.pdf,vertrag,ABT4,AufzugService GmbH,K-4720,2016-12-19,10,abgelegt,vertraulich
+D-00045,2022-04-27_rechnung_softwareupdate_v1.pdf,rechnung,URZ,SoftLizenz GmbH,K-4712,2022-04-27,10,abgelegt,intern

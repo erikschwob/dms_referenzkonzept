@@ -1,0 +1,647 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{praesentation_v3}[2025/11/27 Prsentations Style Package v3.1]
+
+% ==========================================
+% PAKETE LADEN
+% ==========================================
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[babel,german=quotes]{csquotes}  % Deutsche Anfuehrungszeichen
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{xcolor}
+\RequirePackage{tabularx}
+\RequirePackage{listings}  % Code-Formatierung
+\RequirePackage{hyperref}  % Links
+\RequirePackage{colortbl}  % Farbige Tabellen
+
+% TikZ-Bibliotheken
+\usetikzlibrary{positioning,shapes,arrows,calc,decorations.pathreplacing}
+
+% ==========================================
+% THEME UND BASIS-EINSTELLUNGEN
+% ==========================================
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% ==========================================
+% FARBEN DEFINIEREN (konsistent)
+% ==========================================
+
+\definecolor{primaryblue}{RGB}{41, 128, 185}
+\definecolor{lightblue}{RGB}{174, 214, 241}
+\definecolor{darkblue}{RGB}{21, 67, 96}
+\definecolor{accentgreen}{RGB}{39, 174, 96}
+\definecolor{lightgreen}{RGB}{200, 230, 201}
+\definecolor{warningorange}{RGB}{230, 126, 34}
+\definecolor{lightorange}{RGB}{245, 203, 167}
+\definecolor{hintgray}{RGB}{149, 165, 166}
+\definecolor{lighthintgray}{RGB}{236, 240, 241}
+
+% ==========================================
+% BEAMER-FARBEN SETZEN
+% ==========================================
+
+\setbeamercolor{structure}{fg=primaryblue}
+\setbeamercolor{palette primary}{bg=primaryblue,fg=white}
+\setbeamercolor{palette secondary}{bg=lightblue,fg=darkblue}
+\setbeamercolor{palette tertiary}{bg=darkblue,fg=white}
+\setbeamercolor{frametitle}{bg=primaryblue,fg=white}
+\setbeamercolor{block title}{bg=primaryblue,fg=white}
+\setbeamercolor{block body}{bg=lightblue,fg=darkblue}
+\setbeamercolor{block title example}{bg=accentgreen,fg=white}
+\setbeamercolor{block body example}{bg=lightgreen,fg=darkblue}
+\setbeamercolor{block title alerted}{bg=warningorange,fg=white}
+\setbeamercolor{block body alerted}{bg=lightorange,fg=darkblue}
+
+% ==========================================
+% SCHRIFTGRSSEN
+% ==========================================
+
+\setbeamerfont{title}{size=\Large}
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{block title}{size=\normalsize}
+
+% ==========================================
+% STANDARD-INFORMATIONEN
+% ==========================================
+
+\institute{}
+\author{Erik Schwob}
+\date{\today}
+
+% ==========================================
+% VARIABLEN FUER TAGESINFORMATIONEN
+% ==========================================
+
+\newcommand{\tagnummer}{}
+\newcommand{\tagthema}{}
+\newcommand{\taguntertitel}{}
+
+\newcommand{\settagnummer}[1]{\renewcommand{\tagnummer}{#1}}
+\newcommand{\settagthema}[1]{\renewcommand{\tagthema}{#1}}
+\newcommand{\settaguntertitel}[1]{\renewcommand{\taguntertitel}{#1}}
+
+% ==========================================
+% CODE-FORMATIERUNG
+% ==========================================
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{primaryblue}\bfseries,
+    commentstyle=\color{accentgreen}\itshape,
+    stringstyle=\color{warningorange},
+    numbers=left,
+    numberstyle=\tiny\color{hintgray},
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{primaryblue},
+    backgroundcolor=\color{lightblue!20},
+    showstringspaces=false,
+    tabsize=4,
+    literate=
+      {}{{\"a}}1 {}{{\"o}}1 {}{{\"u}}1
+      {}{{\"A}}1 {}{{\"O}}1 {}{{\"U}}1
+      {}{{\ss}}1
+      {}{{\EUR}}1
+}
+
+% KRITISCH: Deutsche Umlaute in lstlisting-Kommentaren sind jetzt sicher dank literate!
+% Dennoch empfohlen: Kommentare ohne Sonderzeichen schreiben
+
+% ==========================================
+% MAKROS FUER KONSISTENTE GESTALTUNG
+% ==========================================
+
+% Tagesziel-Box
+\newcommand{\tageszielbox}[1]{
+    \begin{center}
+        \begin{tikzpicture}
+            \node[draw, rounded corners=5pt, fill=accentgreen, text=white, 
+                  minimum width=11cm, minimum height=2.5cm, text width=10.5cm, 
+                  align=center] {
+                \Large\textbf{Tagesziel}\\[0.3cm]
+                \normalsize #1
+            };
+        \end{tikzpicture}
+    \end{center}
+}
+
+% Lernziele-Box
+\newcommand{\lernzielebox}[1]{
+    \begin{center}
+        \begin{tikzpicture}
+            \node[draw, rounded corners=5pt, fill=primaryblue, text=white, 
+                  minimum width=11cm, minimum height=2.5cm, text width=10.5cm, 
+                  align=left, inner sep=10pt] {
+                \textbf{\Large Lernziele}\\[0.3cm]
+                \normalsize #1
+            };
+        \end{tikzpicture}
+    \end{center}
+}
+
+% TagesUebersicht mit 3 Ksten
+\newcommand{\tageuebersicht}[6]{
+    \begin{center}
+    \begin{tikzpicture}[node distance=0.3cm]
+        % Tag 1
+        \node[draw, rounded corners=3pt, fill=#4, text=#5, 
+              minimum width=3.5cm, minimum height=1.8cm, text width=3.2cm, 
+              align=center] (tag1) {
+            \textbf{Tag 1}\\
+            \small #1
+        };
+        
+        % Tag 2
+        \node[draw, rounded corners=3pt, fill=#4, text=#5, 
+              minimum width=3.5cm, minimum height=1.8cm, text width=3.2cm, 
+              align=center, right=of tag1] (tag2) {
+            \textbf{Tag 2}\\
+            \small #2
+        };
+        
+        % Tag 3
+        \node[draw, rounded corners=3pt, fill=#4, text=#5, 
+              minimum width=3.5cm, minimum height=1.8cm, text width=3.2cm, 
+              align=center, right=of tag2] (tag3) {
+            \textbf{Tag 3}\\
+            \small #3
+        };
+        
+        % Pfeile
+        \draw[->, thick, #6] (tag1.east) -- (tag2.west);
+        \draw[->, thick, #6] (tag2.east) -- (tag3.west);
+    \end{tikzpicture}
+    \end{center}
+}
+
+% Flexible TagesUebersicht (fuer 5 oder 8 Tage)
+\newcommand{\tagesuebersichtflex}[2]{
+    % #1 = Anzahl Tage, #2 = Liste der Tagesinhalte
+    \begin{center}
+    \small
+    \begin{tikzpicture}[node distance=0.2cm]
+        #2
+    \end{tikzpicture}
+    \end{center}
+}
+
+% Schlachtplan-Tabelle
+\newcommand{\schlachtplan}[1]{
+    \begin{center}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|p{2cm}|p{4.5cm}|p{2cm}|p{1.5cm}|}
+    \hline
+    \textbf{Zeit} & \textbf{Inhalt} & \textbf{Methode} & \textbf{Dauer} \\
+    \hline
+    #1
+    \end{tabular}
+    \end{center}
+}
+
+% Kompakte Zeitplan-Tabelle
+\newcommand{\zeitplan}[1]{
+    \begin{center}
+    \scriptsize
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{|l|p{6cm}|}
+    \hline
+    \rowcolor{primaryblue}
+    \textcolor{white}{\textbf{Zeit}} & \textcolor{white}{\textbf{Inhalt}} \\
+    \hline
+    #1
+    \end{tabular}
+    \end{center}
+}
+
+% Motivations-Box (fuer "Warum wichtig?")
+% WICHTIG: Diese Box verwendet keine verschachtelten Umgebungen
+\newcommand{\motivationbox}[2]{
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            #1
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \begin{center}
+                \begin{tikzpicture}
+                    \node[circle, draw, fill=warningorange!30, minimum size=3cm,
+                          text width=2.5cm, align=center] {
+                        #2
+                    };
+                \end{tikzpicture}
+            \end{center}
+        \end{column}
+    \end{columns}
+}
+
+% Willkommens-Box
+\newcommand{\willkommensbox}[2]{
+    \begin{center}
+        \Large #1\\
+        \vspace{0.5cm}
+        \normalsize #2\\
+        \vspace{1cm}
+        
+        \begin{tikzpicture}
+            \node[draw, rounded corners=5pt, fill=lightblue, text=darkblue,
+                  minimum width=8cm, minimum height=1.5cm, text width=7.5cm,
+                  align=center] {
+                \textbf{Tag \tagnummer: \tagthema}\\
+                \taguntertitel
+            };
+        \end{tikzpicture}
+    \end{center}
+}
+
+% Los geht's Box
+\newcommand{\losgehtsbox}[2]{
+    \begin{center}
+        \Huge
+        \textcolor{primaryblue}{\textbf{Los geht's!}}
+        
+        \vspace{1cm}
+        \Large
+        #1
+        
+        \vspace{1cm}
+        \begin{tikzpicture}
+            \node[draw, rounded corners=5pt, fill=accentgreen, text=white,
+                  minimum width=6cm, minimum height=1.5cm, text width=5.5cm,
+                  align=center] {
+                #2
+            };
+        \end{tikzpicture}
+    \end{center}
+}
+
+% Organisatorisches in zwei Spalten
+% WICHTIG: Verwendet columns statt verschachtelte Umgebungen
+\newcommand{\organisatorisches}[4]{
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \textbf{Methoden heute:}
+            #1
+            
+            \vspace{0.5cm}
+            \textbf{Materialien:}
+            #2
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \textbf{Interaktion erwnscht:}
+            #3
+            
+            \vspace{0.5cm}
+            \textbf{Hinweise:}
+            #4
+        \end{column}
+    \end{columns}
+}
+
+% Multiple-Choice-Frage
+\newcommand{\mcfrage}[5]{
+    \textbf{Frage:} #1
+    
+    \vspace{0.3cm}
+    \begin{itemize}
+        \item[A)] #2
+        \item[B)] #3
+        \item[C)] #4
+        \item[D)] #5
+    \end{itemize}
+}
+
+% Multiple-Choice-Loesung
+% WICHTIG: Verwendet exampleblock ohne weitere Verschachtelung
+\newcommand{\mcloesung}[3]{
+    \begin{exampleblock}{Richtige Antwort: #1}
+        \textbf{Begrndung:}\\
+        #2
+        
+        \vspace{0.3cm}
+        #3
+    \end{exampleblock}
+}
+
+% Quiz-Startfolie
+\newcommand{\quizstart}[1]{
+    \begin{center}
+        \begin{tikzpicture}
+            \node[draw, rounded corners=10pt, fill=primaryblue, text=white,
+                  minimum width=10cm, minimum height=4cm, text width=9.5cm,
+                  align=center] {
+                \Huge\textbf{Quiz-Zeit!}\\[0.5cm]
+                \Large #1
+            };
+        \end{tikzpicture}
+    \end{center}
+}
+
+% Quiz-Endefolie
+\newcommand{\quizende}[1]{
+    \begin{center}
+        \begin{tikzpicture}
+            \node[draw, rounded corners=10pt, fill=accentgreen, text=white,
+                  minimum width=10cm, minimum height=4cm, text width=9.5cm,
+                  align=center] {
+                \Huge\textbf{Gut gemacht!}\\[0.5cm]
+                \Large #1
+            };
+        \end{tikzpicture}
+    \end{center}
+}
+
+% ==========================================
+% FORTSCHRITTSANZEIGE
+% ==========================================
+
+\newcommand{\fortschritt}[2]{
+    % #1 = aktueller Schritt, #2 = Gesamtschritte
+    \begin{center}
+        \begin{tikzpicture}
+            \foreach \x in {1,...,#2} {
+                \pgfmathsetmacro{\filled}{ifthenelse(\x<=#1,1,0)}
+                \ifnum\filled=1
+                    \filldraw[fill=accentgreen, draw=accentgreen] 
+                        (\x*0.8,0) circle (0.3cm);
+                \else
+                    \draw[draw=hintgray, fill=white] 
+                        (\x*0.8,0) circle (0.3cm);
+                \fi
+                \node at (\x*0.8,0) {\small\x};
+            }
+        \end{tikzpicture}
+    \end{center}
+}
+
+% ==========================================
+% VERGLEICHSTABELLEN
+% ==========================================
+
+\newcommand{\vergleichstabelle}[3]{
+    \begin{center}
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{4cm}|p{3cm}|p{3cm}|}
+    \hline
+    \rowcolor{primaryblue}
+    \textcolor{white}{\textbf{#1}} & 
+    \textcolor{white}{\textbf{#2}} & 
+    \textcolor{white}{\textbf{#3}} \\
+    \hline
+    \end{tabular}
+    \end{center}
+}
+
+% ==========================================
+% WICHTIGE HINWEISE (BEAMER-KOMPATIBEL)
+% ==========================================
+
+% WICHTIG: Diese Makros verwenden keine verschachtelten Umgebungen
+% Sie mssen direkt als Block-Umgebungen verwendet werden
+
+% Verwendung: Direkt alertblock verwenden
+% \begin{alertblock}{Wichtig!}
+% Text
+% \end{alertblock}
+
+% Verwendung: Direkt exampleblock verwenden  
+% \begin{exampleblock}{Praxistipp}
+% Text
+% \end{exampleblock}
+
+% Merksatz-Box (TikZ-basiert, sicher)
+\newcommand{\merksatz}[1]{
+    \begin{center}
+        \begin{tikzpicture}
+            \node[draw, rounded corners=3pt, fill=lightorange, 
+                  text=darkblue, minimum width=10cm, 
+                  text width=9.5cm, align=left, inner sep=10pt] {
+                \textbf{Merksatz:} #1
+            };
+        \end{tikzpicture}
+    \end{center}
+}
+
+% ==========================================
+% ZWEI-SPALTEN-LAYOUTS
+% ==========================================
+
+% WICHTIG: Diese Makros koennen KEINE lstlisting enthalten!
+% Fr Code in Spalten: Verwenden Sie columns direkt im Frame
+
+% Sichere Zwei-Spalten (ohne Code)
+\newcommand{\zweispaltentext}[2]{
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            #1
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            #2
+        \end{column}
+    \end{columns}
+}
+
+% Sichere Drei-Spalten (ohne Code)
+\newcommand{\dreispaltentext}[3]{
+    \begin{columns}
+        \begin{column}{0.33\textwidth}
+            #1
+        \end{column}
+        \begin{column}{0.33\textwidth}
+            #2
+        \end{column}
+        \begin{column}{0.33\textwidth}
+            #3
+        \end{column}
+    \end{columns}
+}
+
+% ==========================================
+% TIKZ-DIAGRAMM-STYLES
+% ==========================================
+
+% PAP-Styles
+\tikzstyle{startstop} = [rectangle, rounded corners, 
+    minimum width=2.5cm, minimum height=0.8cm, text centered,
+    draw=primaryblue, fill=lightblue, thick, font=\small]
+
+\tikzstyle{process} = [rectangle, minimum width=2.5cm,
+    minimum height=0.8cm, text centered, draw=primaryblue,
+    fill=lightblue!50, thick, font=\small]
+
+\tikzstyle{decision} = [diamond, minimum width=2.5cm,
+    minimum height=0.8cm, text centered, draw=warningorange,
+    fill=lightorange, thick, aspect=2, font=\small]
+
+\tikzstyle{arrow} = [thick,->,>=stealth,color=primaryblue]
+
+% Netzwerk-Styles
+\tikzstyle{server} = [rectangle, minimum width=2cm,
+    minimum height=1.2cm, text centered, draw=darkblue,
+    fill=lightblue, thick, font=\small]
+
+\tikzstyle{client} = [rectangle, minimum width=1.8cm,
+    minimum height=1cm, text centered, draw=primaryblue,
+    fill=lightblue!50, thick, font=\small]
+
+\tikzstyle{cloud} = [ellipse, minimum width=2.5cm,
+    minimum height=1.5cm, text centered, draw=accentgreen,
+    fill=lightgreen!50, thick, font=\small]
+
+% ==========================================
+% HYBRIDHINWEISE
+% ==========================================
+
+\newcommand{\hybridhinweis}[1]{
+    \begin{block}{Hinweis fuer Hybrid-Teilnehmer}
+    #1
+    \end{block}
+}
+
+% ==========================================
+% PAUSE-FOLIEN
+% ==========================================
+
+\newcommand{\pausefolie}[1]{
+    \begin{center}
+        \begin{tikzpicture}
+            \node[draw, rounded corners=10pt, fill=lightblue, text=darkblue,
+                  minimum width=10cm, minimum height=5cm, text width=9.5cm,
+                  align=center] {
+                \Huge\textbf{Pause}\\[1cm]
+                \Large #1
+            };
+        \end{tikzpicture}
+    \end{center}
+}
+
+% ==========================================
+% ZUSAMMENFASSUNG-FOLIEN
+% ==========================================
+
+% Verwendung: Direkt block verwenden
+% \begin{block}{Zusammenfassung}
+% Text
+% \end{block}
+
+% Verwendung: Direkt exampleblock verwenden
+% \begin{exampleblock}{Ausblick auf morgen}
+% Text
+% \end{exampleblock}
+
+% ==========================================
+% FRAGEN-FOLIE
+% ==========================================
+
+\newcommand{\fragenfolie}{
+    \begin{center}
+        \begin{tikzpicture}
+            \node[draw, rounded corners=10pt, fill=primaryblue, text=white,
+                  minimum width=10cm, minimum height=5cm, text width=9.5cm,
+                  align=center] {
+                \Huge\textbf{Fragen?}\\[1cm]
+                \Large Jetzt ist Zeit fuer Ihre Fragen und Diskussionen
+            };
+        \end{tikzpicture}
+    \end{center}
+}
+
+% ==========================================
+% CHECKPOINT-FOLIE
+% ==========================================
+
+\newcommand{\checkpointfolie}[1]{
+    \begin{center}
+        \begin{tikzpicture}
+            \node[draw, rounded corners=5pt, fill=lightorange, text=darkblue,
+                  minimum width=10cm, minimum height=3cm, text width=9.5cm,
+                  align=center] {
+                \Large\textbf{Checkpoint}\\[0.5cm]
+                \normalsize #1
+            };
+        \end{tikzpicture}
+    \end{center}
+}
+
+% ==========================================
+% TIMELINE
+% ==========================================
+
+\newcommand{\zeitstrahl}[1]{
+    \begin{center}
+    \begin{tikzpicture}[scale=0.9]
+        \draw[thick, primaryblue] (0,0) -- (10,0);
+        #1
+    \end{tikzpicture}
+    \end{center}
+}
+
+% ==========================================
+% NOTATION-HINWEISE
+% ==========================================
+
+% Fr Sprechernotizen
+\newcommand{\sprechernotiz}[1]{
+    \note{#1}
+}
+
+% ==========================================
+% HYPERREF-KONFIGURATION
+% ==========================================
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    urlcolor=primaryblue,
+    citecolor=primaryblue
+}
+
+% ==========================================
+% DOKUMENTATION UND HINWEISE
+% ==========================================
+
+% WICHTIGE VERWENDUNGSHINWEISE:
+%
+% 1. LSTLISTING IN SPALTEN:
+%    Verwenden Sie NIEMALS lstlisting innerhalb von \zweispalten oder \dreispalten!
+%    Stattdessen: Verwenden Sie columns direkt im Frame mit [fragile]
+%
+%    FALSCH:
+%    \zweispalten{Text}{\begin{lstlisting}...\end{lstlisting}}
+%
+%    RICHTIG:
+%    \begin{frame}[fragile]
+%    \begin{columns}
+%        \begin{column}{0.5\textwidth}
+%            Text
+%        \end{column}
+%        \begin{column}{0.5\textwidth}
+%            \begin{lstlisting}...\end{lstlisting}
+%        \end{column}
+%    \end{columns}
+%    \end{frame}
+%
+% 2. WICHTIGE HINWEISE:
+%    Verwenden Sie direkt die Beamer-Blocks:
+%    - \begin{alertblock}{Wichtig!}...\end{alertblock}
+%    - \begin{exampleblock}{Praxistipp}...\end{exampleblock}
+%    - \begin{block}{Merke}...\end{block}
+%
+% 3. ZUSAMMENFASSUNG:
+%    Verwenden Sie direkt:
+%    - \begin{block}{Zusammenfassung}...\end{block}
+%    - \begin{exampleblock}{Ausblick auf morgen}...\end{exampleblock}
+%
+% 4. FRAGILE FRAMES:
+%    Alle Frames mit lstlisting MSSEN [fragile] Option haben:
+%    \begin{frame}[fragile]
+%
+% ==========================================
+% ENDE DES PACKAGES
+% ==========================================
+
+\endinput

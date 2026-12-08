@@ -1,0 +1,21 @@
+# Beispiel-Dateinamen zum Testen von scripts/namens_check.py
+# Erwartete Konvention: YYYY-MM-DD_typ_thema_vX(.ext)
+# Zeilen mit führendem # werden ignoriert (Kommentar).
+# Absichtlich gemischt: gültige und ungültige Namen, damit der Prüfbericht
+# sowohl Treffer als auch Verstöße zeigt.
+
+2024-07-30_rechnung_bueromaterial_v1.pdf
+2023-11-02_vertrag_reinigung_v2.pdf
+2026-05-18_sitzungsprotokoll_senat_v1.pdf
+2019-01-15_pruefungsakte_msc_informatik_v1.pdf
+2025-10-01_immatrikulationsunterlage_ws2526_v3.pdf
+
+# Ab hier: Verstöße gegen die Konvention
+Rechnung_Bueromaterial.pdf
+2024-7-30_rechnung_ohne_fuehrende_null_v1.pdf
+2024-13-01_rechnung_ungueltiger_monat_v1.pdf
+2024-07-30_flugblatt_unbekannter_typ_v1.pdf
+2024-07-30_rechnung_ohne_version.pdf
+20240730_rechnung_ohne_trennzeichen_v1.pdf
+2024-07-30_rechnung_thema mit leerzeichen_v1.pdf
+2024-07-30_Rechnung_Grossschreibung_v1.pdf

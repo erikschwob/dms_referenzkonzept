@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Lokale, generierte Auswertungen (Beispieldaten bleiben versioniert)
+/out/
+*.log
+berichte/*.md
+!berichte/.gitkeep
+
+# LaTeX-Hilfsdateien (die gebaute PDF bleibt bewusst versioniert)
+*.aux
+*.nav
+*.snm
+*.out
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz

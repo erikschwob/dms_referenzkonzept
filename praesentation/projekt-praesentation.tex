@@ -1,0 +1,262 @@
+% Projektpräsentation: DMS-Referenzkonzept (fiktive Universität Musterstadt)
+% Nutzt den Haus-Stil praesentation_v3.sty (im selben Ordner).
+% Baut mit pdflatex (zweimal ausführen für Inhaltsverzeichnis/Fußzeilen).
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{praesentation_v3}
+\usepackage{lmodern} % Vektorschriften statt Bitmap-Fallback (nach fontenc aus dem Stil)
+
+\title{Dokumentenmanagement an der Hochschule}
+\subtitle{Ein Referenzkonzept}
+\author{Erik Schwob}
+\institute{Universität Musterstadt (fiktiv)}
+\date{2026-07-01}
+
+\begin{document}
+
+% 1 Titel (farbiger Hintergrund wie im Haus-Stil ueblich)
+{
+\setbeamercolor{background canvas}{bg=primaryblue}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+}
+
+\begin{frame}{Überblick}
+  \tableofcontents
+\end{frame}
+
+\section{Ausgangslage und Zielbild}
+
+% 2 Ausgangslage und Anforderungen
+\begin{frame}{Ausgangslage und Anforderungen}
+  Ein Hochschul-DMS soll Dokumente sicher und zugänglich verwalten, Abläufe
+  automatisieren und Systeme verbinden.
+  \begin{itemize}
+    \item Dokumente liegen verstreut (Papier, Laufwerke, E-Mail): schwer
+      auffindbar, schwer nachweisbar.
+    \item Prüf- und Freigabewege laufen informell, ohne klaren Stand.
+    \item Aufbewahrungs- und Löschfristen werden nicht systematisch überwacht.
+    \item Rechte werden einzeln vergeben, statt aus Rollen zu folgen.
+    \item Nutzerinnen und Nutzer brauchen Schulung und Begleitung.
+  \end{itemize}
+  \begin{exampleblock}{Leitfrage}
+    Wie plant und betreibt man ein DMS an einer Hochschule so, dass die Menschen
+    gern damit arbeiten?
+  \end{exampleblock}
+\end{frame}
+
+% 3 Zielbild in einem Satz
+\begin{frame}{Zielbild in einem Satz}
+  \merksatz{Ein gemeinsames, geordnetes und rechtssicheres
+  Dokumentenmanagement, das den Alltag entlastet, Fristen und Rechte automatisch
+  im Blick behält und die Menschen befähigt, statt sie zu entmündigen.}
+  \vspace{0.5em}
+  Als Engine-Referenz dient \textbf{Paperless-ngx}, ein quelloffenes DMS, das
+  ich privat produktiv betreibe (OCR, Volltext, E-Mail-Ingest, Backup).
+\end{frame}
+
+% 3b Organisation bestimmt das DMS
+\begin{frame}{Die Organisation bestimmt das DMS}
+  Eine Universität ist \textbf{föderal}: eigenständige Fakultäten neben einer
+  zentralen Verwaltung. Das Modell bildet einen repräsentativen Ausschnitt ab.
+  \begin{itemize}
+    \item \textbf{Fakultäten} (FNW, FRW, FGS): Berufungen, Drittmittel, Lehre.
+    \item \textbf{Verwaltung in Abteilungen}: 1~Studium und Lehre, 2~Finanzen,
+      3~Personal, 4~Bau, 6~Forschung und Drittmittel.
+    \item \textbf{Rektorat und Stabsstellen} (Senat, Justiziariat, Datenschutz,
+      Innenrevision), \textbf{Bibliothek}, \textbf{URZ}, \textbf{Universitätsarchiv}.
+  \end{itemize}
+  \begin{block}{Konsequenz fürs DMS}
+    Rechtetrennung je Einrichtung; einrichtungslokale Administration unter
+    zentralen URZ-Standards. Ein reines Top-down-DMS scheitert an einer Uni.
+  \end{block}
+\end{frame}
+
+\section{Aufbau des Projekts}
+
+% 4 Repo-Landkarte
+\begin{frame}{Repo-Landkarte: was liegt wo und macht was}
+  \begin{itemize}
+    \item \textbf{docs/}: das Konzept. Annahmen, Architektur, Governance,
+      Berechtigungen, Prozesse, Integrationen, Backup, Datenschutz, ADRs.
+    \item \textbf{governance/}: die maschinenlesbaren Regeln. Metadatenschema,
+      Rollenmodell, Workflows (YAML).
+    \item \textbf{scripts/}: sechs kleine, kommentierte Python-Skripte auf
+      Beispieldaten. Trockenläufe, keine echten Systeme.
+    \item \textbf{schulung/}: Onboarding (DE und EN), Spickzettel, Fragebögen,
+      Schulungs-Outline.
+    \item \textbf{beispiele/}: fiktive Daten, auf denen die Skripte laufen.
+  \end{itemize}
+  \begin{block}{Leitprinzip}
+    Doku-first, diagrammgetrieben, jede Datei erklärbar.
+  \end{block}
+\end{frame}
+
+% 5 Architektur: Weg eines Dokuments (TikZ-Flow aus dem Haus-Stil)
+\begin{frame}{Architektur: der Weg eines Dokuments}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \resizebox{\columnwidth}{!}{%
+      \begin{tikzpicture}[node distance=0.7cm]
+        \node (a) [startstop] {Erfassung (Mail, Scan, Upload)};
+        \node (b) [process, below=of a] {OCR und Texterkennung};
+        \node (c) [process, below=of b] {Klassifikation und Metadaten};
+        \node (d) [process, below=of c] {Speicher, Index, Metadaten-DB};
+        \node (e) [startstop, below=of d] {Workflow, Rechte, Aufbewahrung};
+        \draw [arrow] (a) -- (b);
+        \draw [arrow] (b) -- (c);
+        \draw [arrow] (c) -- (d);
+        \draw [arrow] (d) -- (e);
+      \end{tikzpicture}}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \textbf{Warum so}
+      \begin{itemize}
+        \item Ein Eingang statt Insellösungen.
+        \item Ohne Volltext keine ernsthafte Suche.
+        \item Metadaten steuern Aufbewahrung und Workflow.
+        \item Rechte schützen Speicher und Datenbank.
+        \item Integrationen speisen Stammdaten ein.
+      \end{itemize}
+      \footnotesize Engine-Referenz: Paperless-ngx.\\
+      Detail: \texttt{docs/01\_architektur.md}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 6 Anknüpfpunkte
+\begin{frame}{Anknüpfpunkte an vorhandene Systeme}
+  \begin{alertblock}{Kernbotschaft}
+    Kein Rad neu erfinden, an Vorhandenes andocken.
+  \end{alertblock}
+  \begin{itemize}
+    \item \textbf{HR- / Identity-System}: liefert Nutzer, Einrichtungen,
+      Kostenstellen. Basis der Rechtevergabe.
+    \item \textbf{Funktionspostfach}: automatischer E-Mail-Ingest.
+    \item \textbf{ERP / Finanzen}: Abgleich von Kostenstellen und Freigabestatus.
+    \item \textbf{Backup und Monitoring}: die 3-2-1-Sicherung nutzt vorhandene
+      Systeme des Rechenzentrums.
+    \item \textbf{Universitätsarchiv}: geordnete Übergabe archivwürdiger Unterlagen.
+  \end{itemize}
+  \footnotesize REST wird konkret gezeigt, SOAP nur
+  konzeptionell.
+\end{frame}
+
+\section{Nutzungsszenarien}
+
+% 7a User Story 1
+\begin{frame}{Szenario 1: eine Eingangsrechnung wird abgelegt}
+  \textbf{Wer:} Frau Müller, Sachbearbeitung in der Verwaltung.
+  \zweispaltentext{
+    \textbf{Was die Person tut}
+    \begin{enumerate}
+      \item Aufgabenliste öffnen, Rechnung ist schon da.
+      \item Korrespondent, Kostenstelle, Betrag ergänzen.
+      \item In die sachliche Prüfung geben.
+    \end{enumerate}
+  }{
+    \textbf{Was das System tut}
+    \begin{itemize}
+      \item Mail-Anhang einlesen, OCR, als \texttt{rechnung} vorschlagen.
+      \item Namen prüfen, Aufgaben mit SLA steuern.
+      \item Aufbewahrung 10 Jahre, Volltext indexieren.
+    \end{itemize}
+  }
+  \vspace{0.3em}
+  \footnotesize Beleg: \texttt{rechnungseingang.md}, \texttt{workflows.yaml},
+  \texttt{namens\_check.py}.
+\end{frame}
+
+% 7b User Story 2
+\begin{frame}{Szenario 2: eine neue Mitarbeiterin bekommt Rechte}
+  \textbf{Wer:} Frau Neumann (neu), Herr Klein (DMS-Administration).
+  \zweispaltentext{
+    \textbf{Was die Person tut}
+    \begin{enumerate}
+      \item HR meldet die neue Kollegin.
+      \item Herr Klein prüft den Trockenlauf.
+      \item Er bestätigt die Provisionierung.
+    \end{enumerate}
+  }{
+    \textbf{Was das System tut}
+    \begin{itemize}
+      \item HR-Daten abgleichen (REST/JSON, Mock).
+      \item Aktionsliste: anlegen, aktualisieren, deaktivieren.
+      \item Rechte aus dem Rollenmodell ableiten, je Einrichtung begrenzt.
+    \end{itemize}
+  }
+  \vspace{0.3em}
+  \footnotesize Beleg: \texttt{rollen.yaml}, \texttt{erp\_hr\_sync\_mock.py},
+  \texttt{rechte\_provisionierung.py}. Grundsatz: Least Privilege.
+\end{frame}
+
+% 7c User Story 3
+\begin{frame}{Szenario 3: eine Aufbewahrungsfrist läuft ab}
+  \textbf{Wer:} der Retention-Job, DMS-Administration, Justiziariat.
+  \zweispaltentext{
+    \textbf{Was passiert}
+    \begin{enumerate}
+      \item Job prüft monatlich die Fristen.
+      \item Vorschlagsliste entsteht, nichts wird gelöscht.
+      \item Justiziariat prüft rechtlich (Vier Augen).
+      \item Drei Ausgänge: verlängern, ans Universitätsarchiv, oder löschen.
+    \end{enumerate}
+  }{
+    \textbf{Was das System tut}
+    \begin{itemize}
+      \item Fristen rechnen, dauerhaft (99) ausnehmen.
+      \item Vorschlag in den Bestätigungs-Workflow geben.
+      \item Nie automatisch löschen, Konflikte offen halten.
+    \end{itemize}
+  }
+  \vspace{0.3em}
+  \footnotesize Beleg: \texttt{retention\_job.py},
+  \texttt{07\_datenschutz\_grundschutz.md}.
+\end{frame}
+
+\section{Sicherheit und Ausblick}
+
+% 8 Datensicherung und Datenschutz
+\begin{frame}{Datensicherung und Datenschutz}
+  \zweispaltentext{
+    \textbf{Datensicherung (3-2-1)}
+    \begin{itemize}
+      \item 3 Kopien, 2 Medien, 1 Kopie außer Haus.
+      \item Regelmäßiger Restore-Test.
+      \item Monitoring: veraltet, beschädigt, nie getestet.
+    \end{itemize}
+  }{
+    \textbf{Datenschutz und Grundschutz}
+    \begin{itemize}
+      \item Speicherbegrenzung über Löschkonzept.
+      \item Schutzbedarf je Dokumentklasse.
+      \item Löschung nur nach Prüfung, protokolliert.
+    \end{itemize}
+  }
+  \vspace{0.3em}
+  \footnotesize Belegbar aus eigener Praxis: reale, mehrstufige Sicherung meines
+  Paperless-ngx, auf das Uni-Setting übertragen.
+\end{frame}
+
+% 9 Nächste Schritte
+\begin{frame}{Nächste Schritte}
+  \begin{enumerate}
+    \item Anforderungsanalyse mit echten Stakeholdern (Fragebögen einsetzen).
+    \item Weitere Prozesse modellieren (Beschaffung, Gremien, Einstellung).
+    \item Integrationen gegen echte Testsysteme schärfen.
+    \item Löschkonzept mit den Datenschutzbeauftragten verbindlich machen.
+    \item Pilot mit einer Einrichtung: klein starten, messen, lernen, ausrollen.
+  \end{enumerate}
+  \begin{block}{Grundsatz}
+    Klein anfangen und die Nutzerinnen und Nutzer früh einbinden.
+  \end{block}
+\end{frame}
+
+% 10 Abschluss
+\begin{frame}{Danke}
+  \fragenfolie
+\end{frame}
+
+\end{document}

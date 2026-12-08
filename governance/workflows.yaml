@@ -1,0 +1,90 @@
+# Workflow-Definitionen für das Referenz-DMS der Universität Musterstadt
+#
+# Zweck: beschreibt dokumentenbezogene Abläufe als strukturierte Schritte mit
+# Zuständigkeit, Aktion und SLA (Bearbeitungsziel). Bewusst engine-neutral
+# gehalten: die Schritte lassen sich auf die Workflow-Funktion von Paperless-ngx
+# (Trigger, Filter, Aktionen) oder eine externe Workflow-Engine abbilden.
+#
+# Grenzen: Dies ist eine fachliche Ablaufdefinition, keine ausführbare
+# Engine-Konfiguration. SLA-Werte sind Annahmen für das fiktive Szenario.
+
+schema_version: "1.0"
+stand: "2026-07-01"
+
+workflows:
+  rechnungseingang:
+    beschreibung: "Von der eingegangenen Rechnung bis zur revisionssicheren Ablage."
+    auslöser: "Neues Dokument mit dokumenttyp=rechnung im Posteingang."
+    schritte:
+      - nr: 1
+        name: Erfassung
+        zuständig: sachbearbeitung
+        aktion: "OCR prüfen, Metadaten (Korrespondent, Kostenstelle, Betrag) ergänzen."
+        sla_stunden: 8
+      - nr: 2
+        name: Sachliche Prüfung
+        zuständig: einrichtungsadministration
+        aktion: "Leistung/Bestellbezug bestätigen, Kostenstelle freigeben."
+        sla_stunden: 24
+      - nr: 3
+        name: Freigabe
+        zuständig: einrichtungsadministration
+        aktion: "Zahlungsfreigabe erteilen oder Rücklauf mit Begründung."
+        sla_stunden: 24
+      - nr: 4
+        name: Ablage
+        zuständig: dms_administrator
+        aktion: "Status auf 'abgelegt', Aufbewahrung 10 Jahre setzen, Volltext indexieren."
+        sla_stunden: 4
+    eskalation: "SLA-Überschreitung erzeugt eine Erinnerung an die zuständige Rolle und nach der doppelten SLA-Zeit an die Einrichtungsadministration."
+
+  berufungsverfahren:
+    beschreibung: "Aktenführung eines Berufungsverfahrens mit erhöhtem Schutzbedarf."
+    auslöser: "Neue Akte mit dokumenttyp=berufungsakte."
+    schritte:
+      - nr: 1
+        name: Anlage
+        zuständig: einrichtungsadministration
+        aktion: "Aktenrahmen anlegen, Vertraulichkeit=vertraulich setzen, Zugriff auf Kommission beschränken."
+        sla_stunden: 48
+      - nr: 2
+        name: Sammlung
+        zuständig: einrichtungsadministration
+        aktion: "Bewerbungen, Gutachten, Protokolle strukturiert ablegen."
+        sla_stunden: 0
+      - nr: 3
+        name: Rechtsprüfung
+        zuständig: justiziariat
+        aktion: "Verfahrensdokumentation auf Vollständigkeit prüfen."
+        sla_stunden: 72
+      - nr: 4
+        name: Abschluss
+        zuständig: justiziariat
+        aktion: "Akte schließen, Aufbewahrung 30 Jahre, Zugriff auf lesend reduzieren."
+        sla_stunden: 24
+    eskalation: "Fristen im Berufungsverfahren werden zusätzlich im Fachverfahren geführt; das DMS erinnert nur ergänzend."
+
+  aufbewahrung_und_archivierung:
+    beschreibung: "Periodische Prüfung fälliger Aufbewahrungsfristen."
+    auslöser: "Zeitgesteuert (monatlich), siehe scripts/retention_job.py."
+    schritte:
+      - nr: 1
+        name: Ermittlung
+        zuständig: dms_administrator
+        aktion: "Dokumente ermitteln, deren Frist erreicht ist (Report erzeugen)."
+        sla_stunden: 8
+      - nr: 2
+        name: Prüfung
+        zuständig: justiziariat
+        aktion: "Vorschlagsliste fachlich/rechtlich bestätigen (Vier-Augen-Prinzip)."
+        sla_stunden: 120
+      - nr: 3
+        name: Vollzug
+        zuständig: dms_administrator
+        aktion: >
+          Drei mögliche Ausgänge je Dokument: (a) Frist verlängern, wenn noch
+          benötigt; (b) archivwürdige Unterlagen (aufbewahrung_jahre=99) an das
+          Universitätsarchiv (UARCHIV) übergeben; (c) übrige Dokumente nach
+          bestätigter Frist löschen. Jeder Vollzug wird protokolliert.
+        sla_stunden: 24
+    eskalation: "Ohne Bestätigung durch das Justiziariat erfolgt weder Löschung noch Archivübergabe. Der Vorgang bleibt offen."

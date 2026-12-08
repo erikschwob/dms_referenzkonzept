@@ -1,0 +1,15 @@
+{
+  "_hinweis": "Mock-Antwort einer fiktiven HR-/Identity-API. Dient scripts/erp_hr_sync_mock.py als lokale Testeingabe anstelle eines echten REST-Aufrufs. Keine realen Personen.",
+  "stand": "2026-07-16",
+  "mitarbeitende": [
+    {"personal_id": "P-1001", "nutzer": "e.mueller", "nachname": "Müller", "einrichtung": "ABT2", "kostenstelle": "K-4711", "status": "aktiv", "rolle_soll": "sachbearbeitung"},
+    {"personal_id": "P-1002", "nutzer": "a.schulz", "nachname": "Schulz", "einrichtung": "FNW", "kostenstelle": "K-3001", "status": "aktiv", "rolle_soll": "einrichtungsadministration"},
+    {"personal_id": "P-1003", "nutzer": "k.hoffmann", "nachname": "Hoffmann", "einrichtung": "ABT1", "kostenstelle": "K-1001", "status": "aktiv", "rolle_soll": "studierendensekretariat"},
+    {"personal_id": "P-1004", "nutzer": "r.wagner", "nachname": "Wagner", "einrichtung": "REKT", "kostenstelle": "K-1002", "status": "aktiv", "rolle_soll": "justiziariat"},
+    {"personal_id": "P-1006", "nutzer": "s.klein", "nachname": "Klein", "einrichtung": "URZ", "kostenstelle": "K-4712", "status": "aktiv", "rolle_soll": "dms_administrator"},
+    {"personal_id": "P-1007", "nutzer": "m.fischer", "nachname": "Fischer", "einrichtung": "FGS", "kostenstelle": "K-3005", "status": "aktiv", "rolle_soll": "mitarbeitende_standard"},
+    {"personal_id": "P-1008", "nutzer": "l.neumann", "nachname": "Neumann", "einrichtung": "FRW", "kostenstelle": "K-4000", "status": "aktiv", "rolle_soll": "sachbearbeitung"},
+    {"personal_id": "P-1009", "nutzer": "b.wolf", "nachname": "Wolf", "einrichtung": "UARCHIV", "kostenstelle": "K-1006", "status": "aktiv", "rolle_soll": "archivverwaltung"},
+    {"personal_id": "P-1005", "nutzer": "t.becker", "nachname": "Becker", "einrichtung": "REKT", "kostenstelle": "K-1000", "status": "ausgeschieden", "rolle_soll": "revision_lesend"}
+  ]
+}

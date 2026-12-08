@@ -1,0 +1,103 @@
+# RBAC-Rollenmodell für das Referenz-DMS der Universität Musterstadt
+#
+# Zweck: definiert Rollen, ihre Rechte und ihren Einrichtungs-Geltungsbereich
+# (Scope). Grundprinzip: Least Privilege. Jede Rolle erhält nur die Rechte,
+# die ihre Aufgabe erfordert, und sieht standardmäßig nur die eigene
+# Einrichtung.
+#
+# Föderiertes Modell: An einer Universität sind Fakultäten und
+# Verwaltungsabteilungen eigenständig. Deshalb gibt es eine
+# einrichtungslokale Administration (fuer Fakultaeten UND Abteilungen)
+# unter zentralen Standards des URZ (Namenskonvention, Metadaten,
+# Aufbewahrung, Sicherheit).
+#
+# Diese Datei ist die Eingabe für scripts/rechte_provisionierung.py
+# (Trockenlauf: zeigt, welche Rechte pro Rolle gesetzt würden).
+#
+# Rechte-Vokabular:
+#   lesen                - Dokumente ansehen und suchen
+#   hochladen            - neue Dokumente einstellen
+#   metadaten_bearbeiten - Metadaten ändern (Typ, Tags, Korrespondent)
+#   loeschen             - Dokumente löschen (nur über Lebenszyklus/Archiv)
+#   workflow_freigeben   - Aufgaben in Workflows freigeben/weiterleiten
+#   exportieren          - Dokumente/Metadaten exportieren
+#   rollen_verwalten     - Nutzer und Rollen administrieren
+#
+# Scope:
+#   eigene_einrichtung   - nur Dokumente der zugeordneten Einrichtung
+#   alle_einrichtungen   - übergreifend (nur für wenige Rollen)
+
+schema_version: "1.1"
+stand: "2026-07-16"
+
+rollen:
+  dms_administrator:
+    beschreibung: "Technischer Betrieb des DMS (URZ). Kein fachlicher Vollzugriff auf Inhalte im Normalbetrieb."
+    scope: alle_einrichtungen
+    rechte: [lesen, hochladen, metadaten_bearbeiten, workflow_freigeben, exportieren, rollen_verwalten]
+    hinweis: "Löschen bewusst NICHT enthalten. Löschungen laufen ausschließlich über den Retention-Prozess (Vier-Augen-Prinzip)."
+
+  einrichtungsadministration:
+    beschreibung: "Organisiert Ablage und Rechte innerhalb EINER Einrichtung (Fakultät oder Verwaltungsabteilung). Kern des föderierten Modells."
+    scope: eigene_einrichtung
+    rechte: [lesen, hochladen, metadaten_bearbeiten, workflow_freigeben, exportieren]
+
+  sachbearbeitung:
+    beschreibung: "Erfasst und bearbeitet Dokumente im Tagesgeschäft (z. B. Rechnungen)."
+    scope: eigene_einrichtung
+    rechte: [lesen, hochladen, metadaten_bearbeiten, workflow_freigeben]
+
+  studierendensekretariat:
+    beschreibung: "Bearbeitet Immatrikulations- und Prüfungsunterlagen (Abteilung 1 Studium und Lehre)."
+    scope: eigene_einrichtung
+    rechte: [lesen, hochladen, metadaten_bearbeiten]
+
+  justiziariat:
+    beschreibung: "Rechtsstelle (Stabsstelle beim Rektorat). Zugriff auf Verträge und Berufungsakten übergreifend."
+    scope: alle_einrichtungen
+    rechte: [lesen, hochladen, metadaten_bearbeiten, exportieren]
+
+  revision_lesend:
+    beschreibung: "Innenrevision/Rechnungsprüfung (Stabsstelle). Ausschließlich lesender Vollzugriff."
+    scope: alle_einrichtungen
+    rechte: [lesen, exportieren]
+
+  archivverwaltung:
+    beschreibung: "Universitätsarchiv. Übernimmt archivwürdige Unterlagen nach Ablauf des Lebenszyklus und verwahrt sie dauerhaft."
+    scope: eigene_einrichtung
+    rechte: [lesen, hochladen, metadaten_bearbeiten, exportieren]
+
+  mitarbeitende_standard:
+    beschreibung: "Normale Beschäftigte. Sehen und stellen Dokumente ihrer Einrichtung ein."
+    scope: eigene_einrichtung
+    rechte: [lesen, hochladen]
+
+# Zuordnung Beispielnutzer -> Rolle -> Einrichtung (fiktiv, illustrativ).
+# Dient rechte_provisionierung.py als Testeingabe.
+# Hinweis: l.neumann steht bewusst NICHT hier (aber im HR-Mock) -> der Sync
+# schlaegt ANLEGEN vor; t.becker ist im HR 'ausgeschieden' -> DEAKTIVIEREN.
+zuordnungen:
+  - nutzer: e.mueller
+    rolle: sachbearbeitung
+    einrichtung: ABT2
+  - nutzer: a.schulz
+    rolle: einrichtungsadministration
+    einrichtung: FNW
+  - nutzer: k.hoffmann
+    rolle: studierendensekretariat
+    einrichtung: ABT1
+  - nutzer: r.wagner
+    rolle: justiziariat
+    einrichtung: REKT
+  - nutzer: t.becker
+    rolle: revision_lesend
+    einrichtung: REKT
+  - nutzer: s.klein
+    rolle: dms_administrator
+    einrichtung: URZ
+  - nutzer: b.wolf
+    rolle: archivverwaltung
+    einrichtung: UARCHIV
+  - nutzer: m.fischer
+    rolle: mitarbeitende_standard
+    einrichtung: FGS

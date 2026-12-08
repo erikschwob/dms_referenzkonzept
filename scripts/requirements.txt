@@ -1,0 +1,12 @@
+# Abhängigkeiten für die illustrativen Skripte.
+# Bewusst minimal gehalten. Drei der Skripte laufen ganz ohne Fremdpakete
+# (nur Python-Standardbibliothek): namens_check.py, retention_job.py und
+# backup_check.py.
+#
+# Fremdpakete werden nur dort genutzt, wo sie echten Mehrwert bringen:
+#   - dms_report.py             -> pandas (Aggregation/Kennzahlen)
+#   - rechte_provisionierung.py -> pyyaml (liest governance/rollen.yaml)
+#   - erp_hr_sync_mock.py       -> pyyaml (liest governance/rollen.yaml)
+
+pandas>=2.0
+pyyaml>=6.0

@@ -1,0 +1,112 @@
+# Metadatenschema für das Referenz-DMS der Universität Musterstadt
+#
+# Zweck: definiert die Pflicht- und Wahlfelder, mit denen jedes Dokument im DMS
+# beschrieben wird. Angelehnt an das Feldmodell von Paperless-ngx
+# (Korrespondent, Dokumenttyp, Tags), ergänzt um hochschulspezifische Felder
+# (Einrichtung, Kostenstelle, Aufbewahrung, Vertraulichkeit).
+#
+# Grenzen: Dies ist ein Konzeptschema. In der echten Engine werden diese Felder
+# als "Custom Fields" bzw. als Korrespondenten-/Dokumenttyp-/Tag-Objekte
+# angelegt. Die zulässigen Werte (allowed) sind der fachliche Kern und dienen
+# zugleich als Validierungsgrundlage für scripts/namens_check.py.
+
+schema_version: "1.0"
+stand: "2026-07-01"
+
+felder:
+  dokument_id:
+    typ: string
+    pflicht: true
+    beschreibung: "Technische, eindeutige ID (vom DMS vergeben, z. B. D-00042)."
+    beispiel: "D-00042"
+
+  dateiname:
+    typ: string
+    pflicht: true
+    beschreibung: "Folgt der Namenskonvention YYYY-MM-DD_typ_thema_vX."
+    muster: '^\d{4}-\d{2}-\d{2}_[a-z0-9]+_[a-z0-9_]+_v\d+(\.[a-z0-9]+)?$'
+    beispiel: "2024-07-30_rechnung_bueromaterial_v1.pdf"
+
+  dokumenttyp:
+    typ: enum
+    pflicht: true
+    beschreibung: "Fachliche Dokumentklasse. Steuert Aufbewahrung und Workflow."
+    allowed:
+      - rechnung
+      - vertrag
+      - bestellung
+      - pruefungsakte
+      - immatrikulationsunterlage
+      - berufungsakte
+      - sitzungsprotokoll
+      - dienstreiseantrag
+      - personaldokument
+      - drittmittelbescheid
+
+  einrichtung:
+    typ: enum
+    pflicht: true
+    beschreibung: >
+      Organisatorische Zuordnung, Basis der Rechtetrennung (RBAC). Fakultäten
+      (FNW/FRW/FGS), die Verwaltungsabteilungen (ABT1 Studium und Lehre, ABT2
+      Finanzen, ABT3 Personal, ABT4 Bau/Liegenschaften, ABT6 Forschung/Drittmittel),
+      das Rektorat mit zentralen Gremien und Stabsstellen (REKT), Bibliothek (UB),
+      Universitätsrechenzentrum (URZ) und das Universitätsarchiv (UARCHIV).
+    allowed: [FNW, FRW, FGS, ABT1, ABT2, ABT3, ABT4, ABT6, REKT, UB, URZ, UARCHIV]
+
+  korrespondent:
+    typ: string
+    pflicht: true
+    beschreibung: "Absender oder Herausgeber (Firma, Gremium, interne Stelle)."
+    beispiel: "ChemLab GmbH"
+
+  kostenstelle:
+    typ: string
+    pflicht: false
+    beschreibung: "Buchhalterische Kostenstelle, sofern zutreffend."
+    muster: '^K-\d{4}$'
+    beispiel: "K-3001"
+
+  erstellt_am:
+    typ: date
+    pflicht: true
+    beschreibung: "Dokumentdatum (ISO 8601, YYYY-MM-DD)."
+    beispiel: "2024-07-30"
+
+  aufbewahrung_jahre:
+    typ: integer
+    pflicht: true
+    beschreibung: >
+      Aufbewahrungsfrist in Jahren ab erstellt_am. Der Wert 99 bedeutet
+      'dauerhaft/archivwürdig' (keine Löschung, Übergabe ans Archiv).
+    allowed: [5, 6, 10, 30, 50, 99]
+
+  status:
+    typ: enum
+    pflicht: true
+    beschreibung: "Position im Dokumentlebenszyklus."
+    allowed: [eingegangen, geprueft, abgelegt, zur_archivierung, archiviert]
+
+  vertraulichkeit:
+    typ: enum
+    pflicht: true
+    beschreibung: "Sichtbarkeitsstufe. Steuert Sichtbarkeit und Verschlüsselung."
+    allowed: [oeffentlich, intern, vertraulich]
+
+  schutzbedarf:
+    typ: enum
+    pflicht: false
+    beschreibung: >
+      Schutzbedarfsklasse in Anlehnung an den BSI-Grundschutz (normal, hoch,
+      sehr_hoch). Leitet sich aus dem Dokumenttyp ab und steuert zusätzliche
+      Schutzmaßnahmen (Zugriffsbeschränkung, Protokollierung, Verschlüsselung).
+      Zuordnung: personaldokument/berufungsakte = sehr_hoch; pruefungsakte/
+      immatrikulationsunterlage/vertrag = hoch; übrige = normal. Details in
+      docs/07_datenschutz_grundschutz.md.
+    allowed: [normal, hoch, sehr_hoch]
+
+  tags:
+    typ: liste
+    pflicht: false
+    beschreibung: "Freie Schlagworte zur Feinsuche (z. B. projekt-xy, eilt)."
+    beispiel: [drittmittel, dfg]
